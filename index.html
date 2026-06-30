@@ -1,0 +1,265 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+  .c2 * { box-sizing: border-box; }
+  .c2 { font-family: 'EB Garamond', Georgia, serif; background: #F7F4EE; color: #1A1612; line-height: 1.7; }
+  .c2-masthead { background: #F7F4EE; border-bottom: 2px solid #1A1612; padding: 0 24px; }
+  .c2-masthead-top { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 8px; border-bottom: 0.5px solid #BFB8AE; }
+  .c2-title-block h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; color: #1A1612; margin: 0; letter-spacing: -0.01em; line-height: 1; }
+  .c2-title-block .subtitle { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8A7A6A; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+  .c2-masthead-meta { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8A7A6A; line-height: 1.6; }
+  .c2-classification { background: #1A1612; color: #F7F4EE; padding: 4px 24px; display: flex; gap: 16px; align-items: center; }
+  .c2-class-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8A7A6A; letter-spacing: 0.08em; margin-right: 4px; }
+  .c2-class-code { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #D4C8B8; }
+  .c2-nav { border-bottom: 0.5px solid #BFB8AE; padding: 0 24px; display: flex; gap: 0; background: #F7F4EE; }
+  .c2-nav a { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A3A2A; padding: 8px 10px; text-decoration: none; border-bottom: 1.5px solid transparent; }
+  .c2-nav a:hover, .c2-nav a.active { border-bottom-color: #1A1612; color: #1A1612; }
+  .c2-layout { display: grid; grid-template-columns: 140px 1fr; min-height: 500px; }
+  .c2-sidebar { border-right: 0.5px solid #BFB8AE; padding: 16px 12px; background: #F0ECE4; }
+  .c2-sidebar-section { margin-bottom: 16px; }
+  .c2-sidebar-label { font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A7A6A; border-bottom: 0.5px solid #BFB8AE; padding-bottom: 4px; margin-bottom: 8px; }
+  .c2-sidebar-item { display: flex; justify-content: space-between; align-items: baseline; padding: 3px 0; cursor: pointer; border-bottom: 0.5px dotted #D4C8B8; }
+  .c2-sidebar-item:last-child { border-bottom: none; }
+  .c2-sidebar-item .si-name { font-family: 'EB Garamond', Georgia, serif; font-size: 11px; color: #2A1E12; }
+  .c2-sidebar-item .si-count { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #8A7A6A; }
+  .c2-sidebar-item:hover .si-name { text-decoration: underline; }
+  .c2-main { padding: 20px 24px; }
+  .c2-search-bar { border: 0.5px solid #1A1612; display: flex; margin-bottom: 20px; }
+  .c2-search-bar input { flex: 1; padding: 8px 12px; font-family: 'EB Garamond', Georgia, serif; font-size: 13px; background: transparent; border: none; outline: none; color: #1A1612; }
+  .c2-search-bar input::placeholder { color: #8A7A6A; font-style: italic; }
+  .c2-search-bar button { background: #1A1612; color: #F7F4EE; padding: 8px 14px; border: none; font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.08em; cursor: pointer; }
+  .c2-running-head { font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A7A6A; border-bottom: 0.5px solid #BFB8AE; padding-bottom: 6px; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  .c2-section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 700; color: #1A1612; margin: 0 0 12px; }
+  .c2-entry { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid #D4C8B8; }
+  .c2-entry:last-child { border-bottom: none; }
+  .c2-entry-num { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #8A7A6A; padding-top: 3px; }
+  .c2-entry-content .entry-title { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; color: #1A1612; margin-bottom: 2px; cursor: pointer; }
+  .c2-entry-content .entry-title:hover { text-decoration: underline; }
+  .c2-entry-content .entry-meta { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #6A5A4A; letter-spacing: 0.04em; }
+  .c2-entry-content .entry-abstract { font-family: 'EB Garamond', Georgia, serif; font-size: 11px; color: #4A3A2A; margin-top: 4px; line-height: 1.6; font-style: italic; }
+  .c2-two-col-main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .c2-panel { border: 0.5px solid #BFB8AE; }
+  .c2-panel-header { background: #1A1612; color: #F7F4EE; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .c2-panel-header .ph-title { font-family: 'Playfair Display', Georgia, serif; font-size: 12px; font-style: italic; }
+  .c2-panel-header .ph-code { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #8A7A6A; }
+  .c2-panel-body { padding: 12px; }
+  .c2-card-entry { padding: 8px 0; border-bottom: 0.5px dotted #D4C8B8; }
+  .c2-card-entry:last-child { border-bottom: none; }
+  .c2-card-entry .ce-topic { font-family: 'Playfair Display', Georgia, serif; font-size: 12px; color: #1A1612; margin-bottom: 2px; }
+  .c2-card-entry .ce-meta { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #6A5A4A; }
+  .c2-researcher-card { padding: 10px 12px; }
+  .c2-rc-name { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: 700; color: #1A1612; }
+  .c2-rc-affil { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #6A5A4A; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .c2-rc-quote { font-family: 'EB Garamond', Georgia, serif; font-size: 12px; font-style: italic; color: #2A1E12; border-top: 0.5px solid #BFB8AE; padding-top: 8px; line-height: 1.6; }
+  .c2-rc-footer { display: flex; gap: 12px; margin-top: 8px; }
+  .c2-rc-stat { text-align: center; }
+  .c2-rc-stat .rs-num { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: #1A1612; display: block; }
+  .c2-rc-stat .rs-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 7px; color: #8A7A6A; text-transform: uppercase; letter-spacing: 0.06em; }
+  .c2-policy-box { background: #1A1612; color: #F7F4EE; padding: 10px 12px; margin-top: 16px; }
+  .c2-policy-box .pb-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #8A7A6A; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+  .c2-policy-box .pb-title { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; color: #F7F4EE; margin-bottom: 6px; }
+  .c2-policy-box .pb-text { font-family: 'EB Garamond', Georgia, serif; font-size: 11px; color: #C4B8A8; line-height: 1.6; }
+  .c2-policy-box .pb-link { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #D4B88A; letter-spacing: 0.06em; margin-top: 6px; cursor: pointer; }
+  .c2-footer { border-top: 2px solid #1A1612; padding: 10px 24px; background: #F7F4EE; display: flex; justify-content: space-between; align-items: center; }
+  .c2-footer p { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: #8A7A6A; letter-spacing: 0.04em; margin: 0; }
+  .c2-cite-tag { display: inline-block; background: #1A1612; color: #D4C8B8; font-family: 'IBM Plex Mono', monospace; font-size: 7px; padding: 1px 4px; margin-left: 4px; vertical-align: middle; }
+</style>
+<div class="c2">
+  <h2 class="sr-only">Concept 2: Academic Knowledge Hub — scholarly archive and library-inspired design</h2>
+
+  <div class="c2-masthead">
+    <div class="c2-masthead-top">
+      <div class="c2-title-block">
+        <h1>NRPPD</h1>
+        <div class="subtitle">National Research Programme on Plantation Development · Est. 1995</div>
+      </div>
+      <div class="c2-masthead-meta">
+        <div>Vol. XXXI · Issue 2 · June 2026</div>
+        <div>Centre for Development Studies, Trivandrum</div>
+        <div>ISSN 0971-2348 (print) · 2582-6891 (online)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="c2-classification">
+    <span class="c2-class-label">CLASSIFICATION:</span>
+    <span class="c2-class-code">Tea SB271</span>
+    <span class="c2-class-code">Coffee SB270</span>
+    <span class="c2-class-code">Rubber SB291</span>
+    <span class="c2-class-code">Spices SB304</span>
+    <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:9px;color:#8A7A6A;">Research Level IV · Open Access</span>
+  </div>
+
+  <nav class="c2-nav">
+    <a href="#" class="active">Catalogue</a>
+    <a href="#">About</a>
+    <a href="#">Tea Studies</a>
+    <a href="#">Coffee Studies</a>
+    <a href="#">Rubber Studies</a>
+    <a href="#">Spice Studies</a>
+    <a href="#">Policy Archive</a>
+    <a href="#">Legislation</a>
+    <a href="#">Network</a>
+    <a href="#">Colloquia</a>
+    <a href="#">Commentary</a>
+  </nav>
+
+  <div class="c2-layout">
+    <div class="c2-sidebar">
+      <div class="c2-sidebar-section">
+        <div class="c2-sidebar-label">Browse by Type</div>
+        <div class="c2-sidebar-item"><span class="si-name">Working Papers</span><span class="si-count">312</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Journal Articles</span><span class="si-count">289</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Policy Briefs</span><span class="si-count">64</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Reports</span><span class="si-count">108</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Theses</span><span class="si-count">74</span></div>
+      </div>
+      <div class="c2-sidebar-section">
+        <div class="c2-sidebar-label">By Commodity</div>
+        <div class="c2-sidebar-item"><span class="si-name">Tea</span><span class="si-count">298</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Coffee</span><span class="si-count">215</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Rubber</span><span class="si-count">187</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Spices</span><span class="si-count">147</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Multi-crop</span><span class="si-count">63</span></div>
+      </div>
+      <div class="c2-sidebar-section">
+        <div class="c2-sidebar-label">By Subject</div>
+        <div class="c2-sidebar-item"><span class="si-name">Labour</span><span class="si-count">201</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Trade</span><span class="si-count">156</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Climate</span><span class="si-count">88</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Policy</span><span class="si-count">134</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Welfare</span><span class="si-count">98</span></div>
+      </div>
+      <div class="c2-sidebar-section">
+        <div class="c2-sidebar-label">Quick Access</div>
+        <div class="c2-sidebar-item"><span class="si-name">Conferences</span><span class="si-count">↗</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Webinars</span><span class="si-count">↗</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Training</span><span class="si-count">↗</span></div>
+        <div class="c2-sidebar-item"><span class="si-name">Stat Database</span><span class="si-count">↗</span></div>
+      </div>
+    </div>
+
+    <div class="c2-main">
+      <div class="c2-search-bar">
+        <input type="text" placeholder="Search by author, keyword, classification, or DOI…" />
+        <button>SEARCH</button>
+      </div>
+
+      <div class="c2-running-head">
+        <span>Recent Accessions · June 2026</span>
+        <span>Showing 1–4 of 847 records</span>
+      </div>
+
+      <div class="c2-section-title">New Acquisitions & Working Papers</div>
+
+      <div class="c2-entry">
+        <div class="c2-entry-num">001</div>
+        <div class="c2-entry-content">
+          <div class="entry-title">Labour productivity and wage disparity in Assam tea gardens: A panel data analysis, 2000–2024<span class="c2-cite-tag">WP</span></div>
+          <div class="entry-meta">ABRAHAM, V. · NAIR, S.R. · CDS Working Paper No. 524 · June 2026 · Tea · Labour Economics</div>
+          <div class="entry-abstract">Examines the persistent wedge between productivity gains and real wage growth across 148 tea estates in upper Assam, drawing on establishment-level panel data and decomposition analysis.</div>
+        </div>
+      </div>
+      <div class="c2-entry">
+        <div class="c2-entry-num">002</div>
+        <div class="c2-entry-content">
+          <div class="entry-title">Climate-induced yield variability in Arabica coffee: Evidence from Karnataka's Western Ghats estates<span class="c2-cite-tag">RP</span></div>
+          <div class="entry-meta">MENON, G. · PILLAI, R. · JOURNAL OF PLANTATION ECONOMICS · Vol. 14(2) · May 2026 · Coffee · Climate</div>
+          <div class="entry-abstract">Employs a temperature-rainfall interaction model to quantify how post-2015 precipitation patterns have reshaped yield distributions among smallholder coffee farmers.</div>
+        </div>
+      </div>
+      <div class="c2-entry">
+        <div class="c2-entry-num">003</div>
+        <div class="c2-entry-content">
+          <div class="entry-title">Natural rubber price transmission mechanisms: Smallholder exposure in Kerala's Kottayam district<span class="c2-cite-tag">DP</span></div>
+          <div class="entry-meta">KRISHNAN, T. · CDS Discussion Paper · May 2026 · Rubber · Agricultural Economics</div>
+          <div class="entry-abstract">Analyses the degree of price transmission from international NR markets to farmgate prices, finding asymmetric adjustment with a median transmission lag of 3.2 months.</div>
+        </div>
+      </div>
+      <div class="c2-entry">
+        <div class="c2-entry-num">004</div>
+        <div class="c2-entry-content">
+          <div class="entry-title">Cardamom value chains and GI certification: Market access outcomes for Kerala spice cooperatives<span class="c2-cite-tag">WP</span></div>
+          <div class="entry-meta">THOMAS, J. · IYER, P. · CDS Working Paper No. 523 · April 2026 · Spices · Trade</div>
+          <div class="entry-abstract">Evaluates the welfare effects of GI certification on Idukki cardamom cooperatives, using propensity score matching to identify causal effects on farmgate prices and market access.</div>
+        </div>
+      </div>
+
+      <div class="c2-two-col-main">
+        <div>
+          <div class="c2-panel">
+            <div class="c2-panel-header">
+              <span class="ph-title">Policy Spotlight</span>
+              <span class="ph-code">POL/2026/PLA</span>
+            </div>
+            <div class="c2-panel-body">
+              <div class="c2-card-entry">
+                <div class="ce-topic">Plantation Labour Act (Amendment) Bill 2026: NRPPD Submission to Standing Committee</div>
+                <div class="ce-meta">POLICY BRIEF · JUNE 2026 · PDF 1.2 MB</div>
+              </div>
+              <div class="c2-card-entry">
+                <div class="ce-topic">Draft National Plantation Policy 2026: Stakeholder consultation synthesis report</div>
+                <div class="ce-meta">CONSULTATION PAPER · MAY 2026</div>
+              </div>
+              <div class="c2-card-entry">
+                <div class="ce-topic">Minimum wage revision: District-level implementation mapping</div>
+                <div class="ce-meta">TECHNICAL NOTE · APRIL 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="c2-policy-box">
+            <div class="pb-eyebrow">Legislation Repository</div>
+            <div class="pb-title">Plantation Acts, Notifications & Rules</div>
+            <div class="pb-text">Full-text repository of 67 central and state acts governing India's plantation sector, updated through May 2026.</div>
+            <div class="pb-link">→ BROWSE LEGISLATION ARCHIVE</div>
+          </div>
+        </div>
+        <div>
+          <div class="c2-panel">
+            <div class="c2-panel-header">
+              <span class="ph-title">Researcher Spotlight</span>
+              <span class="ph-code">RES/2026/Q2</span>
+            </div>
+            <div class="c2-researcher-card">
+              <div class="c2-rc-name">Prof. Vinoj Abraham</div>
+              <div class="c2-rc-affil">PROFESSOR OF ECONOMICS · CDS TRIVANDRUM · H-INDEX: 14</div>
+              <div style="font-family:'EB Garamond',serif;font-size:11px;color:#4A3A2A;font-style:italic;line-height:1.6;border-left:1.5px solid #1A1612;padding-left:8px;margin:6px 0;">"The plantation sector's labour market outcomes remain among the most systematically under-researched areas in Indian development economics—and the consequences of that gap fall most heavily on those least able to advocate for themselves."</div>
+              <div class="c2-rc-footer">
+                <div class="c2-rc-stat"><span class="rs-num">47</span><span class="rs-lbl">Publications</span></div>
+                <div style="width:0.5px;background:#BFB8AE;margin:0 8px;"></div>
+                <div class="c2-rc-stat"><span class="rs-num">612</span><span class="rs-lbl">Citations</span></div>
+                <div style="width:0.5px;background:#BFB8AE;margin:0 8px;"></div>
+                <div class="c2-rc-stat"><span class="rs-num">14</span><span class="rs-lbl">H-index</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="c2-panel" style="margin-top:12px;">
+            <div class="c2-panel-header">
+              <span class="ph-title">Colloquia & Events</span>
+              <span class="ph-code">EVT/2026</span>
+            </div>
+            <div class="c2-panel-body">
+              <div class="c2-card-entry">
+                <div class="ce-topic">18th National Plantation Research Symposium</div>
+                <div class="ce-meta">CONFERENCE · 14–16 AUGUST 2026 · TRIVANDRUM · CALL OPEN</div>
+              </div>
+              <div class="c2-card-entry">
+                <div class="ce-topic">Labour Markets in Tree Crops: Methods & Evidence</div>
+                <div class="ce-meta">WEBINAR SERIES · JULY 2026 · ONLINE · FREE</div>
+              </div>
+              <div class="c2-card-entry">
+                <div class="ce-topic">Research Methods for Plantation Economics</div>
+                <div class="ce-meta">TRAINING PROGRAMME · SEPT 2026 · CDS TRIVANDRUM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="c2-footer">
+    <p>NRPPD Scholarly Archive · Centre for Development Studies, Trivandrum 695 011 · ICSSR Institutional Repository</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:#8A7A6A;">All publications under CC BY-NC 4.0 · Open Access · ISSN 2582-6891</p>
+  </div>
+</div>
